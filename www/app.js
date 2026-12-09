@@ -362,7 +362,7 @@
       return;
     }
     if (key.indexOf("AIza") !== 0 || key.length < 30) {
-      setKeyMsg("این شبیه کلید Gemini نیست — کلید با AIza شروع می‌شود. دوباره کپی کن.", "error");
+      setKeyMsg("این شبیه کلید Gemini نیست — کلید درست با AIza شروع می‌شود (این چهار حرف اول هر کلید گوگل است، اسم کسی نیست). دوباره کپی کن.", "error");
       return;
     }
     try { localStorage.setItem(LS_KEY, key); } catch (e) { /* نشد */ }
