@@ -8,6 +8,9 @@
   font-display: swap;
 }
 
+/* صفت hidden همیشه بر display بچربد (بنر کلید، تایپینگ و تنظیمات) */
+[hidden] { display: none !important; }
+
 * { box-sizing: border-box; }
 
 html, body {
