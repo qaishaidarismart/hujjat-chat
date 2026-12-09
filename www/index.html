@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a5bd7">
+  <meta name="description" content="حجت چت — چت‌بات هوش مصنوعی با Gemini">
+  <title>حجت چت</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ======= سربرگ ======= -->
+  <header class="app-header">
+    <div class="brand">
+      <img class="brand-logo" src="logo.png" alt="لوگوی حجت چت">
+      <div class="brand-text">
+        <h1>حجت چت</h1>
+        <p>چت‌بات هوش مصنوعی</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="newChatBtn" class="icon-btn" type="button" aria-label="گپ تازه" title="گپ تازه">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button id="settingsBtn" class="icon-btn" type="button" aria-label="تنظیمات" title="تنظیمات">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ======= هشدار نبود کلید ======= -->
+  <div id="setupBanner" class="setup-banner" hidden>
+    <span>برای گپ زدن، اول کلید رایگان Gemini را بگذار.</span>
+    <button id="setupBannerBtn" class="btn btn-small" type="button">گذاشتن کلید</button>
+  </div>
+
+  <!-- ======= نمای گپ ======= -->
+  <main id="chatView" class="chat-view">
+    <div id="chat" class="chat"></div>
+
+    <div id="emptyState" class="empty-state">
+      <img class="empty-logo" src="logo.png" alt="حجت چت">
+      <h2>سلام! مو حجت چت استم 👋</h2>
+      <p>هر سوالی داری بپرس — به دری جواب می‌دهم.</p>
+      <div class="chips">
+        <button class="chip" type="button" data-prompt="یک قصهٔ کوتاه برای اطفال بگو">یک قصهٔ کوتاه برای اطفال بگو</button>
+        <button class="chip" type="button" data-prompt="یک شعر دری بگو">یک شعر دری بگو</button>
+        <button class="chip" type="button" data-prompt="ضرب‌المثل‌های دری را با معنی بگو">ضرب‌المثل دری بگو</button>
+        <button class="chip" type="button" data-prompt="چطور می‌توانم انگلیسی یاد بگیرم؟">چطور انگلیسی یاد بگیرم؟</button>
+      </div>
+    </div>
+
+    <div id="typing" class="typing" hidden>
+      <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+      <span class="typing-text">در حال نوشتن...</span>
+    </div>
+  </main>
+
+  <!-- ======= ورودی ======= -->
+  <footer class="composer">
+    <div class="composer-row">
+      <textarea id="input" rows="1" placeholder="سوالت را بنویس..." aria-label="سوالت را بنویس"></textarea>
+      <button id="sendBtn" class="send-btn" type="button" aria-label="ارسال">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+      </button>
+    </div>
+    <p class="credit">ساخته شده توسط قیس حیدری و تیم QH VisionX</p>
+  </footer>
+
+  <!-- ======= نمای تنظیمات ======= -->
+  <section id="settingsView" class="settings-view" hidden>
+    <header class="settings-header">
+      <button id="backBtn" class="icon-btn" type="button" aria-label="بازگشت" title="بازگشت">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      </button>
+      <h2>تنظیمات</h2>
+    </header>
+
+    <div class="settings-body">
+      <div class="card">
+        <h3>کلید Gemini</h3>
+        <p class="muted">کلید فقط در همین موبایل ذخیره می‌شود و به هیچ‌جا جز گوگل فرستاده نمی‌شود. کلیدت را به هیچ‌کس در چت نفرست.</p>
+        <label class="field-label" for="keyInput">کلید API</label>
+        <div class="key-row">
+          <input id="keyInput" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false">
+          <button id="toggleKeyBtn" class="btn btn-ghost" type="button">نشان بده</button>
+        </div>
+        <p id="keyMsg" class="field-msg" hidden></p>
+        <div class="btn-row">
+          <button id="saveKeyBtn" class="btn btn-primary" type="button">ذخیرهٔ کلید</button>
+          <button id="deleteKeyBtn" class="btn btn-danger" type="button">حذف کلید</button>
+        </div>
+        <p id="keyStatus" class="key-status"></p>
+      </div>
+
+      <div class="card">
+        <h3>چطور کلید رایگان بگیری؟</h3>
+        <ol class="steps">
+          <li>دکمهٔ زیر را بزن و با حساب گوگلت وارد شو.</li>
+          <li>«Create API key» را بزن.</li>
+          <li>کلید را کپی کن و همین‌جا در بالا بچسبان و «ذخیرهٔ کلید» را بزن.</li>
+        </ol>
+        <button id="openAiStudioBtn" class="btn btn-primary" type="button">باز کردن Google AI Studio</button>
+        <p class="muted small">نشانی: aistudio.google.com/apikey</p>
+      </div>
+
+      <div class="card">
+        <h3>مدل</h3>
+        <label class="field-label" for="modelInput">نام مدل</label>
+        <input id="modelInput" type="text" autocomplete="off" spellcheck="false">
+        <p class="muted small">پیش‌فرض: gemini-2.5-flash — اگر این مدل کار نکرد، gemini-2.5-flash-lite را امتحان کن.</p>
+        <p class="muted small">کلید رایگان سقف روزانه دارد؛ اگر گفت سقف پر شده، فردا دوباره امتحان کن.</p>
+      </div>
+
+      <div class="card">
+        <h3>درباره</h3>
+        <p>حجت چت — چت‌بات هوش مصنوعی با Gemini.</p>
+        <p class="credit">ساخته شده توسط قیس حیدری و تیم QH VisionX</p>
+        <p class="muted small">نسخه ۱٫۰٫۰</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
