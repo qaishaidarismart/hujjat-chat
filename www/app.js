@@ -260,13 +260,15 @@
     callGemini(trimmed).then(function (reply) {
       messages.push({ role: "model", text: reply });
       saveChat();
+      renderAll();
     }).catch(function (err) {
+      // اول رندر دوباره، بعد پیام خطا — وگرنه renderAll پیام خطا را پاک می‌کند
+      renderAll();
       addErrorMessage(err && err.message ? err.message : "خطایی شد. دوباره امتحان کن.");
     }).then(function () {
       typingEl.hidden = true;
       sending = false;
       sendBtn.disabled = false;
-      renderAll();
       inputEl.focus();
     });
   }
